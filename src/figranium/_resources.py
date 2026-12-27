@@ -146,7 +146,7 @@ class TasksResource(Resource):
     def run(
         self, task_id: str, input: Optional[Mapping[str, Any]] = None, *, options: Optional[RequestOptions] = None
     ) -> Any:
-        return self._http.request("POST", f"/tasks/{path_id(task_id)}/api", body=dict(input or {}), options=options)
+        return self._http.request("POST", f"/api/tasks/{path_id(task_id)}/api", body=dict(input or {}), options=options)
 
 
 class ExecutionsResource(Resource):

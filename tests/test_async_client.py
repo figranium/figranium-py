@@ -25,7 +25,7 @@ async def _exercise_async_client() -> None:
         events = [event async for event in client.executions.stream("async/run? 1")]
 
     assert result == {"success": True, "data": [1]}
-    assert requests[0].url.raw_path == b"/tasks/task%2Fa/api"
+    assert requests[0].url.raw_path == b"/api/tasks/task%2Fa/api"
     assert json.loads(requests[0].content) == {"variables": {"query": "books"}}
     assert requests[1].url.path == "/api/executions/stream"
     assert requests[1].url.params["runId"] == "async/run? 1"

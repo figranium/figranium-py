@@ -43,6 +43,8 @@ with Figranium(
         },
     )
 
+Saved Task execution uses `POST /api/tasks/{id}/api` with an API key authorized for `tasks:run`. The old path is retired in Browsers v1.
+
 print(result.get("data"))
 print(result.get("outcome"))  # success | error | stopped | crashed | anti_bot
 ```

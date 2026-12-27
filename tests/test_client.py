@@ -115,7 +115,7 @@ def test_serializes_execution_input_and_encodes_path_parameters() -> None:
         client = Figranium(api_key="secret", http_client=http_client)
         result = client.run_task("task/a", {"variables": {"query": "books"}, "runId": "run-1"})
 
-    assert requests[0].url.raw_path == b"/tasks/task%2Fa/api"
+    assert requests[0].url.raw_path == b"/api/tasks/task%2Fa/api"
     assert json.loads(requests[0].content) == {"variables": {"query": "books"}, "runId": "run-1"}
     assert result["data"] == [1]
     assert result["outcome"] == "anti_bot"

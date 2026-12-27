@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Use the canonical `POST /api/tasks/{id}/api` endpoint for saved Task execution, compatible with Browsers v1.
+- Keep SDK authentication per instance, even when sharing an injected HTTPX client.
+
 - Added `tasks.delete_version(task_id, version_id)` for session-authenticated deletion of a saved Task version, with synchronous and asynchronous request tests.
 
 ## 0.3.0 - 2026-10-09

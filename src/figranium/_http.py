@@ -118,9 +118,9 @@ class HttpClient:
         self.timeout = timeout
         self.session = session
         self._owns_client = client is None
-        self.client = client or httpx.Client(headers=base_headers)
-        if client is not None:
-            self.client.headers.update(base_headers)
+        # Keep SDK credentials scoped to this instance, not the injected transport.
+        self.headers = httpx.Headers(base_headers)
+        self.client = client or httpx.Client()
 
     def request(
         self,
@@ -132,11 +132,14 @@ class HttpClient:
         options: Optional[RequestOptions] = None,
     ) -> Any:
         headers, timeout = _request_parts(options)
+        merged_headers = httpx.Headers(self.client.headers)
+        merged_headers.update(self.headers)
+        merged_headers.update(headers or {})
         try:
             response = self.client.request(
                 method,
                 _url(self.base_url, path, query),
-                headers=_session_headers(method, self.client.headers, headers, self.session),
+                headers=_session_headers(method, merged_headers, merged_headers, self.session),
                 timeout=self.timeout if timeout is None else timeout,
                 follow_redirects=False,
                 **({"json": body} if body is not None else {}),
@@ -157,7 +160,9 @@ class HttpClient:
 
     def stream(self, path: str, *, options: Optional[RequestOptions] = None) -> Iterator[StreamEvent]:
         headers, timeout = _request_parts(options)
-        stream_headers = {"accept": "text/event-stream", **(headers or {})}
+        stream_headers = httpx.Headers(self.headers)
+        stream_headers["accept"] = "text/event-stream"
+        stream_headers.update(headers or {})
         try:
             with self.client.stream(
                 "GET",
@@ -218,9 +223,9 @@ class AsyncHttpClient:
         self.timeout = timeout
         self.session = session
         self._owns_client = client is None
-        self.client = client or httpx.AsyncClient(headers=base_headers)
-        if client is not None:
-            self.client.headers.update(base_headers)
+        # Keep SDK credentials scoped to this instance, not the injected transport.
+        self.headers = httpx.Headers(base_headers)
+        self.client = client or httpx.AsyncClient()
 
     async def request(
         self,
@@ -232,11 +237,14 @@ class AsyncHttpClient:
         options: Optional[RequestOptions] = None,
     ) -> Any:
         headers, timeout = _request_parts(options)
+        merged_headers = httpx.Headers(self.client.headers)
+        merged_headers.update(self.headers)
+        merged_headers.update(headers or {})
         try:
             response = await self.client.request(
                 method,
                 _url(self.base_url, path, query),
-                headers=_session_headers(method, self.client.headers, headers, self.session),
+                headers=_session_headers(method, merged_headers, merged_headers, self.session),
                 timeout=self.timeout if timeout is None else timeout,
                 follow_redirects=False,
                 **({"json": body} if body is not None else {}),
@@ -257,7 +265,9 @@ class AsyncHttpClient:
 
     async def stream(self, path: str, *, options: Optional[RequestOptions] = None) -> AsyncIterator[StreamEvent]:
         headers, timeout = _request_parts(options)
-        stream_headers = {"accept": "text/event-stream", **(headers or {})}
+        stream_headers = httpx.Headers(self.headers)
+        stream_headers["accept"] = "text/event-stream"
+        stream_headers.update(headers or {})
         try:
             async with self.client.stream(
                 "GET",
