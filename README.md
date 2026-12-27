@@ -43,11 +43,11 @@ with Figranium(
         },
     )
 
-Saved Task execution uses `POST /api/tasks/{id}/api` with an API key authorized for `tasks:run`. The old path is retired in Browsers v1.
-
 print(result.get("data"))
 print(result.get("outcome"))  # success | error | stopped | crashed | anti_bot
 ```
+
+Saved Task execution uses `POST /api/tasks/{id}/api` with an API key authorized for `tasks:run`. The old path is retired in Browsers v1.
 
 `base_url` defaults to `http://localhost:11345`. API keys use `Authorization: Bearer` by default. Set `api_key_header="x-api-key"` if your deployment expects that header.
 

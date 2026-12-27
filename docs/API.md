@@ -10,6 +10,8 @@ Methods on `Figranium` return immediately. Methods on `AsyncFigranium` are await
 - `headful(input)`
 - `close()`
 
+Saved Task execution requires an API key with `tasks:run` and access to its Task ID. Direct `scrape`, `agent`, and `headful` require an authenticated workspace session.
+
 Classified execution outcomes (`success`, `error`, `stopped`, `crashed`, and `anti_bot`) are completed responses. Inspect `result["outcome"]` rather than relying only on HTTP status.
 
 ## Tasks
@@ -35,13 +37,13 @@ For selector-based `if`/`while` conditions, use `conditionVarType: "selector"`, 
 
 - `executions.list(api_key_route=None)` — automatically selects the workspace-session route or the API-key route; pass `True` or `False` to override
 - `executions.get(execution_id)`
-- `executions.get_full_result(execution_id)` — returns `{ "result": ... }` when a complete result was retained; API keys require `results:read` and access to the execution's Task
+- `executions.get_full_result(execution_id)` — returns `{ "result": ... }` when a complete result was retained; API keys require `tasks:run` and access to the execution's Task
 - `executions.delete(execution_id)`
 - `executions.clear()`
 - `executions.stop(run_id)`
 - `executions.stream(run_id)` — stream events for a run via `/api/executions/stream?runId=...`; requires workspace-session authentication (not an API key). Available on both sync and async clients.
 
-## Schedules
+## Schedules (workspace session only)
 
 - `schedules.list()`
 - `schedules.set(task_id, schedule)`
@@ -92,6 +94,13 @@ Scoped API keys are intended for permitted automation operations; they cannot ad
 - `api_keys.revoke(key_id)`
 
 Permissions: `tasks:read`, `tasks:run`, `tasks:manage`. An omitted or empty `task_ids` allowlist permits all Tasks. These methods reject API-key authentication locally, require `session=True` with an authenticated workspace cookie, and use the normal CSRF hint on mutations. Both sync and async clients expose them.
+
+## Templates (workspace session only)
+
+- `templates.list()`
+- `templates.search(limit=12, offset=0, sort="popular", category="all", search="")`
+- `templates.get(template_id)`
+- `templates.record_import(template_id)` — call after successfully saving an imported Task.
 
 ## Health
 

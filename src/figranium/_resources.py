@@ -160,7 +160,7 @@ class ExecutionsResource(Resource):
         return self._http.request("GET", f"/api/executions/{path_id(execution_id)}", options=options)
 
     def get_full_result(self, execution_id: str, *, options: Optional[RequestOptions] = None) -> Any:
-        """Fetch the retained full result; API keys require results:read and Task access."""
+        """Fetch the retained full result; API keys require tasks:run and Task access."""
         return self._http.request("GET", f"/api/executions/{path_id(execution_id)}/result", options=options)
 
     def delete(self, execution_id: str, *, options: Optional[RequestOptions] = None) -> Any:
