@@ -1,0 +1,5 @@
+{
+  "tag": "v0.3.1",
+  "target": "1dfb658beb0cc1ce00d46f3a38a7dd911d32a19b",
+  "notes": "### Browsers 1.0 compatibility\n- Use the canonical saved Task execution route in synchronous and asynchronous clients.\n- Isolate credentials per client when sharing HTTPX transports.\n- Use session authentication for workspace version deletion."
+}
